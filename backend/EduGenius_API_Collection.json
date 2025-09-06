@@ -1,0 +1,856 @@
+{
+  "info": {
+    "name": "EduGenius API Collection",
+    "description": "Complete API testing collection for EduGenius education platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "user_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tutor_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_email",
+      "value": "user@example.com",
+      "type": "string"
+    },
+    {
+      "key": "tutor_email",
+      "value": "tutor@example.com",
+      "type": "string"
+    },
+    {
+      "key": "course_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. User Authentication",
+      "item": [
+        {
+          "name": "Send User Registration OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{user_email}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/send-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "send-otp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify User OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/verify-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "verify-otp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"{{user_email}}\",\n  \"password\": \"SecurePass123!\",\n  \"interestedIn\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().data && pm.response.json().data.accessToken) {",
+                  "    pm.collectionVariables.set('user_token', pm.response.json().data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().data && pm.response.json().data.accessToken) {",
+                  "    pm.collectionVariables.set('user_token', pm.response.json().data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Smith\",\n  \"interestedIn\": [1, 2, 3, 4]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Tutor Authentication",
+      "item": [
+        {
+          "name": "Send Tutor Registration OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{tutor_email}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tutor/send-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "send-otp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Tutor OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{tutor_email}}\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tutor/verify-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "verify-otp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Tutor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Jane Smith\",\n  \"email\": \"{{tutor_email}}\",\n  \"password\": \"SecurePass123!\",\n  \"bio\": \"Experienced educator with 10+ years in programming\",\n  \"specialization\": [\"JavaScript\", \"React\", \"Node.js\"],\n  \"experience\": 10,\n  \"education\": [\n    {\n      \"degree\": \"PhD in Computer Science\",\n      \"institution\": \"MIT\",\n      \"year\": 2015\n    }\n  ],\n  \"languages\": [\"English\", \"Spanish\"],\n  \"hourlyRate\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tutor/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "register"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().data && pm.response.json().data.accessToken) {",
+                  "    pm.collectionVariables.set('tutor_token', pm.response.json().data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Tutor Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{tutor_email}}\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tutor/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().data && pm.response.json().data.accessToken) {",
+                  "    pm.collectionVariables.set('tutor_token', pm.response.json().data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Get Tutor Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tutor/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Tutor Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio with more experience\",\n  \"specialization\": [\"JavaScript\", \"React\", \"Node.js\", \"Python\"],\n  \"experience\": 12,\n  \"hourlyRate\": 60\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tutor/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tutor Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tutor/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tutor", "dashboard"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Course Management",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses?page=1&limit=10&category=programming&level=beginner",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "category",
+                  "value": "programming"
+                },
+                {
+                  "key": "level",
+                  "value": "beginner"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete JavaScript Course\",\n  \"description\": \"Learn JavaScript from scratch to advanced level with hands-on projects and real-world examples\",\n  \"shortDescription\": \"Master JavaScript programming from basics to advanced\",\n  \"thumbnail\": \"https://res.cloudinary.com/your-cloud/image/upload/v1234567890/course-thumbnail.jpg\",\n  \"category\": \"programming\",\n  \"subcategory\": [\"javascript\", \"web-development\"],\n  \"level\": \"beginner\",\n  \"duration\": {\n    \"total\": 1200,\n    \"weeks\": 8,\n    \"hoursPerWeek\": 2.5\n  },\n  \"price\": {\n    \"amount\": 99,\n    \"currency\": \"USD\",\n    \"isFree\": false\n  },\n  \"prerequisites\": [\"Basic HTML knowledge\", \"Basic CSS knowledge\"],\n  \"learningOutcomes\": [\n    \"Master JavaScript fundamentals\",\n    \"Build real-world projects\",\n    \"Understand modern ES6+ features\",\n    \"Learn async programming\"\n  ],\n  \"tags\": [\"javascript\", \"programming\", \"web-development\", \"frontend\"],\n  \"language\": \"English\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/tutor/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "tutor", "create"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().data && pm.response.json().data.course) {",
+                  "    pm.collectionVariables.set('course_id', pm.response.json().data.course.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Get Course by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "{{course_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete JavaScript Course - Updated\",\n  \"description\": \"Updated description with more details and advanced topics\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/tutor/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "tutor", "{{course_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Lesson to Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lesson\": {\n    \"title\": \"Introduction to Variables\",\n    \"description\": \"Learn about JavaScript variables and data types\",\n    \"type\": \"video\",\n    \"content\": {\n      \"video\": {\n        \"url\": \"https://res.cloudinary.com/your-cloud/video/upload/v1234567890/lesson1.mp4\",\n        \"duration\": 600,\n        \"thumbnail\": \"https://res.cloudinary.com/your-cloud/image/upload/v1234567890/lesson1-thumb.jpg\"\n      }\n    },\n    \"duration\": 10,\n    \"order\": 1,\n    \"isPreview\": true,\n    \"isPublished\": true,\n    \"resources\": [\n      {\n        \"name\": \"Variables Cheat Sheet\",\n        \"url\": \"https://res.cloudinary.com/your-cloud/raw/upload/v1234567890/variables-cheatsheet.pdf\",\n        \"type\": \"pdf\"\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/tutor/{{course_id}}/lessons",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "tutor", "{{course_id}}", "lessons"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Publish Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses/tutor/{{course_id}}/publish",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "tutor", "{{course_id}}", "publish"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enroll in Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/enroll",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "{{course_id}}", "enroll"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Course Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Excellent course! Very well explained and easy to follow.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/review",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "{{course_id}}", "review"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User's Enrolled Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses/user/enrolled",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "user", "enrolled"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tutor's Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses/tutor/my-courses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "tutor", "my-courses"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. File Uploads",
+      "item": [
+        {
+          "name": "Upload User Profile Picture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profilePicture",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload/profile-picture",
+              "host": ["{{base_url}}"],
+              "path": ["api", "upload", "profile-picture"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Tutor Profile Picture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profilePicture",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload/tutor/profile-picture",
+              "host": ["{{base_url}}"],
+              "path": ["api", "upload", "tutor", "profile-picture"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Course Thumbnail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload/course-thumbnail",
+              "host": ["{{base_url}}"],
+              "path": ["api", "upload", "course-thumbnail"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload/video",
+              "host": ["{{base_url}}"],
+              "path": ["api", "upload", "video"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tutor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload/document",
+              "host": ["{{base_url}}"],
+              "path": ["api", "upload", "document"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Error Testing",
+      "item": [
+        {
+          "name": "Test Invalid Token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid_token"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Missing Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Invalid Course ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/invalid_id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "invalid_id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Unauthorized Course Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Hacked Title\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/tutor/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "tutor", "{{course_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
